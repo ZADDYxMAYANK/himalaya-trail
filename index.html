@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himalaya Trail Adventures | Premium Trekking in Nepal</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Home Page Specific Styles */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(8, 13, 20, 0.4), rgba(8, 13, 20, 0.9)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=2000') center/cover;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInDown 1.2s ease-out forwards;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        /* Mountain Animation Layers */
+        .mountain-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background-repeat: repeat-x;
+            background-position: center bottom;
+            background-size: auto 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .mountain-back {
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg"><path d="M0,300 L0,200 L150,50 L300,250 L450,100 L600,280 L750,80 L900,220 L1050,120 L1200,260 L1200,300 Z" fill="%230c1421" opacity="0.6"/></svg>');
+            animation: moveMountains 60s linear infinite;
+        }
+
+        .mountain-mid {
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg"><path d="M0,300 L0,250 L200,80 L400,280 L550,150 L700,290 L850,120 L1000,240 L1150,180 L1200,250 L1200,300 Z" fill="%23121a28" opacity="0.8"/></svg>');
+            animation: moveMountains 45s linear infinite reverse;
+        }
+
+        .mountain-front {
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg"><path d="M0,300 L0,280 L250,140 L500,300 L650,200 L800,290 L950,170 L1100,290 L1200,250 L1200,300 Z" fill="%23080d14"/></svg>');
+            animation: moveMountains 30s linear infinite;
+        }
+
+        @keyframes moveMountains {
+            0% { background-position: 0 bottom; }
+            100% { background-position: 1200px bottom; }
+        }
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(18, 26, 40, 0.95);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 3rem 0;
+            position: relative;
+            z-index: 20;
+            margin-top: -5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-sans);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Treks Cards */
+        .treks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .trek-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 480px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .trek-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 20px rgba(201, 168, 76, 0.1);
+        }
+
+        .trek-card-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-position: center;
+            background-size: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .trek-card:hover .trek-card-bg {
+            transform: scale(1.08);
+        }
+
+        .trek-card-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(8, 13, 20, 0.95) 0%, rgba(8, 13, 20, 0.4) 50%, rgba(8, 13, 20, 0) 100%);
+        }
+
+        .trek-card-content {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            padding: 2.5rem 2rem;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            backdrop-filter: var(--glass-blur);
+        }
+
+        .badge-hard { background: rgba(220, 38, 38, 0.2); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.3); }
+        .badge-moderate { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+        .trek-card-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .trek-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .trek-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .trek-duration {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-box {
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: transform var(--transition-smooth);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: rgba(201, 168, 76, 0.1);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            transition: all var(--transition-smooth);
+        }
+
+        .feature-box:hover .feature-icon {
+            background: var(--gold);
+            color: var(--navy);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+        }
+
+        .feature-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-serif);
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--navy-light);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .review-card {
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .reviewer-info h5 {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .reviewer-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Instagram Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: linear-gradient(45deg, #121a28, #1a2536);
+        }
+
+        .gallery-item:nth-child(even) {
+            background: linear-gradient(45deg, #1a2536, #121a28);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: all var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+            opacity: 1;
+            filter: brightness(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(8, 13, 20, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-icon {
+            color: var(--text-main);
+            font-size: 2rem;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 8rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(8, 13, 20, 0.8), rgba(8, 13, 20, 0.95)), url('https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&q=80&w=2000') center/cover;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .cta-banner h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+            .treks-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-cta { flex-direction: column; }
+            .treks-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Himalaya<span>Trail</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="treks.html">Treks</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; color: var(--navy);">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Cinematic Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Where The Mountains Call You Home</h1>
+            <p class="hero-subtitle">Embark on a transformative journey through the majestic Himalayas with our premium, expertly guided trekking experiences.</p>
+            <div class="hero-cta">
+                <a href="treks.html" class="btn btn-primary">Explore Packages</a>
+                <a href="about.html" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+        <!-- Mountain CSS Animations -->
+        <div class="mountain-layer mountain-back"></div>
+        <div class="mountain-layer mountain-mid"></div>
+        <div class="mountain-layer mountain-front"></div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="container stats-grid reveal">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Treks Completed</p>
+            </div>
+            <div class="stat-item">
+                <h3>10k+</h3>
+                <p>Happy Trekkers</p>
+            </div>
+            <div class="stat-item">
+                <h3>15</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Success Rate</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Treks -->
+    <section class="container">
+        <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <h4 class="text-gold" style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-size: 0.9rem;">Signature Experiences</h4>
+            <h2>Featured Treks</h2>
+            <p class="text-muted">Handpicked adventures that define the ultimate Himalayan experience. curated for those who seek the extraordinary.</p>
+        </div>
+        
+        <div class="treks-grid reveal">
+            <div class="trek-card" onclick="location.href='treks.html';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=800');"></div>
+                <div class="trek-card-overlay"></div>
+                <div class="trek-card-content">
+                    <span class="badge badge-hard">Hard</span>
+                    <h3>Everest Base Camp</h3>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 14 Days</span>
+                        <span class="trek-price">$1,200</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trek-card" onclick="location.href='treks.html';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&q=80&w=800');"></div>
+                <div class="trek-card-overlay"></div>
+                <div class="trek-card-content">
+                    <span class="badge badge-moderate">Moderate</span>
+                    <h3>Annapurna Circuit</h3>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 12 Days</span>
+                        <span class="trek-price">$950</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trek-card" onclick="location.href='treks.html';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1464652149449-f3b8538144aa?auto=format&fit=crop&q=80&w=800');"></div>
+                <div class="trek-card-overlay"></div>
+                <div class="trek-card-content">
+                    <span class="badge badge-hard">Hard</span>
+                    <h3>Manaslu Circuit</h3>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 16 Days</span>
+                        <span class="trek-price">$1,400</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem;" class="reveal">
+            <a href="treks.html" class="btn btn-outline" style="border-color: var(--gold); color: var(--gold);">View All Packages <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i></a>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="container">
+        <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <h4 class="text-gold" style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-size: 0.9rem;">The Himalaya Trail Difference</h4>
+            <h2>Why Traverse With Us?</h2>
+        </div>
+
+        <div class="features-grid reveal">
+            <div class="feature-box glass-panel">
+                <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h4>Expert Local Guides</h4>
+                <p>Our guides are born in the mountains, ensuring deep local knowledge and authentic cultural connections.</p>
+            </div>
+            <div class="feature-box glass-panel">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h4>Uncompromising Safety</h4>
+                <p>State-of-the-art equipment and internationally certified wilderness first responders on every trek.</p>
+            </div>
+            <div class="feature-box glass-panel">
+                <div class="feature-icon"><i class="fas fa-bed"></i></div>
+                <h4>Premium Teahouses</h4>
+                <p>We hand-select the finest available lodges on every route to ensure your comfort after a long day.</p>
+            </div>
+            <div class="feature-box glass-panel">
+                <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                <h4>Eco-Conscious</h4>
+                <p>100% leave-no-trace policy and carbon-neutral operations supporting local conservation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container reveal">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h4 class="text-gold" style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-size: 0.9rem;">Echoes of Adventure</h4>
+                <h2>Words From Our Trekkers</h2>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card glass-panel">
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"An absolute triumph of an organization. From the moment we landed in Kathmandu to our farewell, the attention to detail, luxury, and safety was unparalleled."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-img">JD</div>
+                        <div class="reviewer-info">
+                            <h5>James Davies 🇬🇧</h5>
+                            <p>Everest Base Camp, 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card glass-panel">
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"I've trekked all over the world, but the level of service and genuine warmth provided by the Himalaya Trail team is simply unmatched. A truly $20K experience."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-img">SA</div>
+                        <div class="reviewer-info">
+                            <h5>Sarah Anderson 🇺🇸</h5>
+                            <p>Annapurna Circuit, 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card glass-panel">
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"Our guide felt like family by the end. The luxury touches along such remote and rugged trails were unbelievable. We will be booking our third trip soon."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-img">MR</div>
+                        <div class="reviewer-info">
+                            <h5>Marc Rossi 🇮🇹</h5>
+                            <p>Manaslu Circuit, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Gallery -->
+    <section style="padding: 0;">
+        <div class="gallery-grid">
+            <a href="#" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600" alt="Himalayas" class="gallery-img">
+                <div class="gallery-overlay"><i class="fab fa-instagram gallery-icon"></i></div>
+            </a>
+            <a href="#" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1464652149449-f3b8538144aa?w=600" alt="Trekking" class="gallery-img">
+                <div class="gallery-overlay"><i class="fab fa-instagram gallery-icon"></i></div>
+            </a>
+            <a href="#" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?w=600" alt="Mountains" class="gallery-img">
+                <div class="gallery-overlay"><i class="fab fa-instagram gallery-icon"></i></div>
+            </a>
+            <a href="#" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1510344426541-11c97034c549?w=600" alt="Nepal" class="gallery-img">
+                <div class="gallery-overlay"><i class="fab fa-instagram gallery-icon"></i></div>
+            </a>
+            <a href="#" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600" alt="Camp" class="gallery-img">
+                <div class="gallery-overlay"><i class="fab fa-instagram gallery-icon"></i></div>
+            </a>
+            <a href="#" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=600" alt="View" class="gallery-img">
+                <div class="gallery-overlay"><i class="fab fa-instagram gallery-icon"></i></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container reveal">
+            <h2>Ready to Answer the Call?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2.5rem; color: #e2e8f0; max-width: 600px; margin-left: auto; margin-right: auto;">Unlock the majesty of the Himalayas with our world-class team. Your unparalleled adventure awaits.</p>
+            <a href="booking.html" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Secure Your Booking</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="display: block; margin-bottom: 1.5rem;">Himalaya<span>Trail</span></a>
+                    <p>Elevating the standard of high-altitude adventure since 2009. We specialize in curating premium, safe, and breathtaking trekking experiences across the Nepalese Himalayas.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="treks.html">All Packages</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links" style="color: var(--text-muted);">
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> Milan Chowk, Butwal, Nepal</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-phone" style="color: var(--gold); margin-right: 10px;"></i> +977 980 0000000</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-envelope" style="color: var(--gold); margin-right: 10px;"></i> namaste@himalayatrail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive exclusive offers and breathtaking stories from the mountains.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Himalaya Trail Adventures. All Rights Reserved. Masterfully Crafted for Premium Explorers.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9779800000000" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

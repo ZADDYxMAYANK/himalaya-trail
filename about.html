@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Himalaya Trail Adventures</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            height: 60vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(8, 13, 20, 0.4), rgba(8, 13, 20, 0.95)), url('https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&q=80&w=2000') center/cover;
+            text-align: center;
+            padding-top: 5rem;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease-out forwards;
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 6rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-image-wrapper {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .story-image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            transform: translate(20px, 20px);
+            z-index: -1;
+            transition: transform 0.4s ease;
+        }
+        
+        .story-image-wrapper:hover::after {
+            transform: translate(10px, 10px);
+        }
+
+        .story-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .story-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .story-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Mission & Vision */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .mission-card {
+            padding: 3rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            border-top: 3px solid var(--emerald);
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .mission-card:nth-child(2) {
+            border-top: 3px solid var(--gold);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .mission-icon {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            background: var(--navy-light);
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: all var(--transition-smooth);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .team-img-wrap {
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: linear-gradient(45deg, #121a28, #1a2536);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: all var(--transition-smooth);
+        }
+
+        .team-card:hover .team-img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-name {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+        }
+
+        .team-role {
+            color: var(--gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .team-bio {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: var(--navy-light);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 6rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--glass-border);
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px; height: 20px;
+            right: -10px; top: 15px;
+            background-color: var(--navy-light);
+            border: 4px solid var(--gold);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        
+        .right::after { left: -10px; }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background: rgba(0,0,0,0.2);
+            position: relative;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-family: var(--font-serif);
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Awards & Partners */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .award-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+        }
+
+        .award-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .partner-logo {
+            height: 60px;
+            opacity: 0.5;
+            filter: grayscale(100%);
+            transition: all var(--transition-smooth);
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .story-section { grid-template-columns: 1fr; gap: 3rem; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .mission-grid { grid-template-columns: 1fr; }
+            .awards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .left::after, .right::after { left: 21px; }
+            .right { left: 0%; }
+            .team-grid { grid-template-columns: 1fr; }
+            .awards-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Himalaya<span>Trail</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="treks.html">Treks</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; color: var(--navy);">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <p class="page-subtitle">The Spirit of the Mountains</p>
+            <h1 class="page-title">Our Story</h1>
+        </div>
+    </header>
+
+    <!-- Story Section -->
+    <section class="container story-section reveal">
+        <div class="story-content">
+            <h4 class="text-gold" style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; font-size: 0.9rem;">Who We Are</h4>
+            <h2>Pioneers of Premium Himalayan Adventure</h2>
+            <p>Himalaya Trail Adventures was born out of a profound reverence for the majestic peaks of Nepal and a desire to share their transformative power with the world. Founded by a team of elite, homegrown Sherpas and global expedition experts in Butwal, we noticed a gap in the market for a truly premium, uncompromisingly safe, and immersive trekking experience.</p>
+            <p>For over 15 years, we have meticulously crafted itineraries that go beyond the ordinary. We believe that venturing into the high altitudes should not mean sacrificing comfort, cultural depth, or absolute safety. Every journey with us is a masterclass in high-end wilderness exploration.</p>
+        </div>
+        <div class="story-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=1000" alt="Himalayan Team" class="story-image">
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="container reveal">
+        <div class="mission-grid">
+            <div class="mission-card">
+                <i class="fas fa-mountain mission-icon text-emerald"></i>
+                <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1rem;">Our Mission</h3>
+                <p class="text-muted">To deliver unparalleled, transformative high-altitude experiences while maintaining the absolute highest standards of client safety and environmental stewardship in the Himalayas.</p>
+            </div>
+            <div class="mission-card">
+                <i class="fas fa-eye mission-icon text-gold"></i>
+                <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1rem;">Our Vision</h3>
+                <p class="text-muted">To be globally recognized as the pinnacle of luxury adventure travel in Nepal, setting the benchmark for sustainable, community-empowering tourism in extreme environments.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <div class="container reveal">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h4 class="text-gold" style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-size: 0.9rem;">Our Journey</h4>
+                <h2>A Legacy of Exploration</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2009</div>
+                        <h4>The Foundation</h4>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.5rem;">Founded in Butwal, Nepal by a collective of veteran mountaineers with a vision for specialized, premium treks.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2012</div>
+                        <h4>Global Reach</h4>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.5rem;">Hosted our first major international expedition groups, establishing our reputation for uncompromising safety.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2016</div>
+                        <h4>Award Winning</h4>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.5rem;">Recognized with the "Excellence in Ecotourism" award for our strict leave-no-trace protocols.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h4>Luxury Expansion</h4>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.5rem;">Introduced our signature "Comfort Trekking" modules, partnering with premier high-altitude lodges.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h4>500+ Summits & Treks</h4>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.5rem;">Celebrated our 500th successful premium commercial trek with a 98% client summit success rate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="container reveal" style="padding-top: 8rem;">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <h4 class="text-gold" style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-size: 0.9rem;">The Masters</h4>
+            <h2>Meet The Experts</h2>
+            <p class="text-muted">The visionary minds and seasoned mountaineers orchestrating your journey.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=400" alt="Team Member" class="team-img">
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Pasang Sherpa</h3>
+                    <span class="team-role">Founder & Chief Guide</span>
+                    <p class="team-bio">15x Everest Summiter with an obsessive dedication to route safety and client experience.</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400" alt="Team Member" class="team-img">
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">David Reynolds</h3>
+                    <span class="team-role">Director of Operations</span>
+                    <p class="team-bio">Former rescue pilot ensuring flawless logistical execution from Kathmandu basecamp to the peaks.</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" alt="Team Member" class="team-img">
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Maya Gurung</h3>
+                    <span class="team-role">Head of Guest Relations</span>
+                    <p class="team-bio">Curates the premium hospitality aspect of every trek, selecting only the finest tea houses.</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400" alt="Team Member" class="team-img">
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Nima Rai</h3>
+                    <span class="team-role">Lead Medical Officer</span>
+                    <p class="team-bio">Certified Wilderness First Responder ensuring peak health and acclimatization for all groups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Partners -->
+    <section class="container reveal" style="padding-bottom: 8rem;">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <h4 class="text-gold" style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-size: 0.9rem;">Excellence Recognized</h4>
+            <h2>Awards & Certifications</h2>
+        </div>
+
+        <div class="awards-grid">
+            <div class="award-item">
+                <i class="fas fa-award award-icon"></i>
+                <h4 style="margin-bottom: 0.5rem;">Nepal Tourism Board</h4>
+                <p class="text-muted" style="font-size: 0.85rem;">Class A Certified Agency</p>
+            </div>
+            <div class="award-item">
+                <i class="fas fa-leaf award-icon"></i>
+                <h4 style="margin-bottom: 0.5rem;">Eco-Trek 2023</h4>
+                <p class="text-muted" style="font-size: 0.85rem;">Sustainability Excellence</p>
+            </div>
+            <div class="award-item">
+                <i class="fas fa-medkit award-icon"></i>
+                <h4 style="margin-bottom: 0.5rem;">WMA International</h4>
+                <p class="text-muted" style="font-size: 0.85rem;">All Guides Certified WFR</p>
+            </div>
+            <div class="award-item">
+                <i class="fas fa-star award-icon"></i>
+                <h4 style="margin-bottom: 0.5rem;">TripAdvisor Choice</h4>
+                <p class="text-muted" style="font-size: 0.85rem;">5 Consecutive Years</p>
+            </div>
+        </div>
+
+        <div class="partners-grid" style="margin-top: 4rem;">
+            <!-- Placeholder partner logos -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/The_North_Face_logo.svg" alt="Partner" class="partner-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Black_Diamond_Equipment_logo.svg" alt="Partner" class="partner-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Garmin_logo.svg" alt="Partner" class="partner-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Osprey_Packs_logo.svg" alt="Partner" class="partner-logo">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="display: block; margin-bottom: 1.5rem;">Himalaya<span>Trail</span></a>
+                    <p>Elevating the standard of high-altitude adventure since 2009. We specialize in curating premium, safe, and breathtaking trekking experiences across the Nepalese Himalayas.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="treks.html">All Packages</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links" style="color: var(--text-muted);">
+                        <li style="margin-bottom: 0.8rem;"><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> Milan Chowk, Butwal</li>
+                        <li style="margin-bottom: 0.8rem;"><i class="fas fa-phone" style="color: var(--gold); margin-right: 10px;"></i> +977 980 0000000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Himalaya Trail Adventures.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9779800000000" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

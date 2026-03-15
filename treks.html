@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treks & Packages | Himalaya Trail Adventures</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            height: 50vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(8, 13, 20, 0.6), rgba(8, 13, 20, 0.95)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=2000') center/cover;
+            text-align: center;
+            padding-top: 5rem;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease-out forwards;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            padding: 2rem 0;
+            background: var(--navy-light);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 75px;
+            z-index: 90;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        /* Treks Specific Grid */
+        .all-treks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 4rem 0 6rem;
+        }
+
+        /* Extending Trek Card Styles from Home */
+        .trek-card {
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            background: var(--navy-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .trek-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 15px rgba(201, 168, 76, 0.1);
+        }
+
+        .trek-card-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 55%;
+            background-position: center;
+            background-size: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .trek-card:hover .trek-card-bg {
+            transform: scale(1.08);
+        }
+        
+        .trek-card-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 55%;
+            background: linear-gradient(to top, var(--navy-light) 0%, rgba(18, 26, 40, 0) 100%);
+        }
+
+        .trek-card-body {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 45%;
+            padding: 1.5rem;
+            background: var(--navy-light);
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: var(--glass-blur);
+        }
+
+        .badge-easy { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-moderate { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge-hard { background: rgba(220, 38, 38, 0.2); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.3); }
+        .badge-extreme { background: rgba(124, 58, 237, 0.2); color: #c4b5fd; border: 1px solid rgba(124, 58, 237, 0.3); }
+
+        .trek-card-body h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-serif);
+        }
+
+        .trek-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: auto;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .trek-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .trek-duration {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trek-price {
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Hover Reveal Button */
+        .btn-view {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: var(--gold);
+            color: var(--navy);
+            text-align: center;
+            padding: 1rem 0;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            transition: bottom 0.3s ease;
+            text-decoration: none;
+        }
+
+        .trek-card:hover .btn-view {
+            bottom: 0;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .all-treks-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .all-treks-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-title { font-size: 3rem; }
+        }
+        @media (max-width: 600px) {
+            .all-treks-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Himalaya<span>Trail</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="treks.html" class="active">Treks</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; color: var(--navy);">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <p class="page-subtitle">Find Your Next Adventure</p>
+            <h1 class="page-title">Our Packages</h1>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="filter-section">
+        <div class="container filter-container">
+            <button class="filter-btn active" data-filter="all">All Treks</button>
+            <button class="filter-btn" data-filter="easy">Easy</button>
+            <button class="filter-btn" data-filter="moderate">Moderate</button>
+            <button class="filter-btn" data-filter="hard">Hard</button>
+            <button class="filter-btn" data-filter="extreme">Extreme</button>
+        </div>
+    </section>
+
+    <!-- Treks Grid -->
+    <section class="container">
+        <div class="all-treks-grid" id="treksGrid">
+            <!-- Trek 1 -->
+            <div class="trek-card reveal" data-difficulty="hard" onclick="location.href='booking.html?trek=ebc';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-hard">Hard</span>
+                <div class="trek-card-body">
+                    <h3>Everest Base Camp</h3>
+                    <p class="trek-desc">Stand face-to-face with the world's highest peak in this legendary and demanding expedition through the Khumbu valley.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 14 Days</span>
+                        <span class="trek-price">$1,200</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=ebc" class="btn-view">Book Now</a>
+            </div>
+
+            <!-- Trek 2 -->
+            <div class="trek-card reveal" data-difficulty="hard" onclick="location.href='booking.html?trek=ac';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-hard">Hard</span>
+                <div class="trek-card-body">
+                    <h3>Annapurna Circuit</h3>
+                    <p class="trek-desc">A classic, diverse trek crossing the Thorong La Pass, taking you through varying climatic zones and rich cultural landscapes.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 12 Days</span>
+                        <span class="trek-price">$950</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=ac" class="btn-view">Book Now</a>
+            </div>
+
+            <!-- Trek 3 -->
+            <div class="trek-card reveal" data-difficulty="moderate" onclick="location.href='booking.html?trek=lv';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1464652149449-f3b8538144aa?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-moderate">Moderate</span>
+                <div class="trek-card-body">
+                    <h3>Langtang Valley</h3>
+                    <p class="trek-desc">Known as the 'valley of glaciers'. A stunning, moderate trek offering snow-capped vistas and vibrant Tamang culture close to Kathmandu.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 7 Days</span>
+                        <span class="trek-price">$600</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=lv" class="btn-view">Book Now</a>
+            </div>
+
+            <!-- Trek 4 -->
+            <div class="trek-card reveal" data-difficulty="easy" onclick="location.href='booking.html?trek=ph';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1510344426541-11c97034c549?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-easy">Easy</span>
+                <div class="trek-card-body">
+                    <h3>Poon Hill Sunrise</h3>
+                    <p class="trek-desc">A short and magical introduction to the Himalayas, culminating in a jaw-dropping golden sunrise over the Annapurna range.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 4 Days</span>
+                        <span class="trek-price">$300</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=ph" class="btn-view">Book Now</a>
+            </div>
+
+            <!-- Trek 5 -->
+            <div class="trek-card reveal" data-difficulty="extreme" onclick="location.href='booking.html?trek=mc';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-extreme">Extreme</span>
+                <div class="trek-card-body">
+                    <h3>Manaslu Circuit</h3>
+                    <p class="trek-desc">A remote, physically demanding trek offering raw wilderness and ancient Tibetan culture near the border, untouched by heavy tourism.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 16 Days</span>
+                        <span class="trek-price">$1,400</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=mc" class="btn-view">Book Now</a>
+            </div>
+
+            <!-- Trek 6 -->
+            <div class="trek-card reveal" data-difficulty="moderate" onclick="location.href='booking.html?trek=um';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-moderate">Moderate</span>
+                <div class="trek-card-body">
+                    <h3>Upper Mustang</h3>
+                    <p class="trek-desc">Step back in time through this restricted high-altitude desert kingdom featuring ancient caves, monasteries, and Tibetan plateaus.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 10 Days</span>
+                        <span class="trek-price">$1,100</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=um" class="btn-view">Book Now</a>
+            </div>
+
+            <!-- Trek 7 -->
+            <div class="trek-card reveal" data-difficulty="hard" onclick="location.href='booking.html?trek=gl';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-hard">Hard</span>
+                <div class="trek-card-body">
+                    <h3>Gokyo Lakes</h3>
+                    <p class="trek-desc">A serene alternative to Everest Base Camp. Discover the pristine, turquoise, high-altitude glacial lakes nestled in absolute tranquility.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 12 Days</span>
+                        <span class="trek-price">$1,000</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=gl" class="btn-view">Book Now</a>
+            </div>
+
+            <!-- Trek 8 -->
+            <div class="trek-card reveal" data-difficulty="easy" onclick="location.href='booking.html?trek=mh';">
+                <div class="trek-card-bg" style="background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600');"></div>
+                <div class="trek-card-overlay"></div>
+                <span class="badge badge-easy">Easy</span>
+                <div class="trek-card-body">
+                    <h3>Mardi Himal</h3>
+                    <p class="trek-desc">An off-the-beaten-path gem. Trek through lush rhododendron forests ascending to exceptional views of Mount Machhapuchhre.</p>
+                    <div class="trek-meta">
+                        <span class="trek-duration"><i class="far fa-clock"></i> 5 Days</span>
+                        <span class="trek-price">$350</span>
+                    </div>
+                </div>
+                <a href="booking.html?trek=mh" class="btn-view">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="display: block; margin-bottom: 1.5rem;">Himalaya<span>Trail</span></a>
+                    <p>Elevating the standard of high-altitude adventure since 2009. We specialize in curating premium, safe, and breathtaking trekking experiences across the Nepalese Himalayas.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="treks.html">All Packages</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links" style="color: var(--text-muted);">
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> Milan Chowk, Butwal, Nepal</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-phone" style="color: var(--gold); margin-right: 10px;"></i> +977 980 0000000</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-envelope" style="color: var(--gold); margin-right: 10px;"></i> namaste@himalayatrail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive exclusive offers and breathtaking stories from the mountains.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Himalaya Trail Adventures. All Rights Reserved. Masterfully Crafted for Premium Explorers.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9779800000000" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

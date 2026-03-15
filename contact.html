@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Himalaya Trail Adventures</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            height: 50vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(8, 13, 20, 0.4), rgba(8, 13, 20, 0.95)), url('https://images.unsplash.com/photo-1464652149449-f3b8538144aa?auto=format&fit=crop&q=80&w=2000') center/cover;
+            text-align: center;
+            padding-top: 5rem;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease-out forwards;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 0 8rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        /* Left Info Sidebar */
+        .info-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--navy-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: transform var(--transition-smooth);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(201, 168, 76, 0.1);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .info-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .info-content p {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .info-content i {
+            color: var(--emerald);
+            margin-top: 0.3rem;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-row a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all var(--transition-smooth);
+        }
+
+        .social-row a:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+
+        /* Right Form Area */
+        .contact-form-wrapper {
+            background: rgba(18, 26, 40, 0.6);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 3.5rem;
+            position: relative;
+        }
+
+        .form-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Success Message */
+        .success-msg {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            color: #6ee7b7;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Map Section */
+        .map-section {
+            width: 100%;
+            height: 500px;
+            background: var(--navy-light);
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23121a28"/><path d="M10,10 L90,90 M10,90 L90,10" stroke="%231a2536" stroke-width="2"/></svg>');
+            background-size: cover;
+        }
+
+        .map-icon {
+            font-size: 4rem;
+            color: rgba(201, 168, 76, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .info-sidebar { flex-direction: row; flex-wrap: wrap; }
+            .info-card { flex: 1; min-width: 300px; }
+        }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .contact-form-wrapper { padding: 2rem; }
+            .info-sidebar { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Himalaya<span>Trail</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="treks.html">Treks</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; color: var(--navy);">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <p class="page-subtitle">We're Here For You</p>
+            <h1 class="page-title">Get In Touch</h1>
+        </div>
+    </header>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+        <div class="container contact-grid">
+            
+            <!-- Left Sidebar -->
+            <div class="info-sidebar reveal">
+                <!-- Contact Details -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <div class="info-icon"><i class="fas fa-headset"></i></div>
+                        <h3 class="info-title">Contact Specs</h3>
+                    </div>
+                    <div class="info-content">
+                        <p><i class="fas fa-map-marker-alt"></i> Milan Chowk, Butwal, Lumbini Province, Nepal</p>
+                        <p><i class="fas fa-envelope"></i> namaste@himalayatrail.com</p>
+                        <p><i class="fas fa-phone-alt"></i> +977 980 0000000</p>
+                    </div>
+                    
+                    <a href="https://wa.me/9779800000000" target="_blank" class="btn btn-outline" style="border-color: #25d366; color: #25d366; width: 100%; margin-top: 1.5rem;">
+                        <i class="fab fa-whatsapp" style="margin-right: 0.5rem;"></i> Message on WhatsApp
+                    </a>
+
+                    <div class="social-row">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Office Hours -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <div class="info-icon"><i class="far fa-clock"></i></div>
+                        <h3 class="info-title">Basecamp Hours</h3>
+                    </div>
+                    <div class="info-content">
+                        <p style="justify-content: space-between;"><span>Sunday - Friday</span> <span>09:00 AM - 06:00 PM</span></p>
+                        <p style="justify-content: space-between;"><span>Saturday</span> <span style="color: var(--gold);">Closed (On the trails)</span></p>
+                        <p style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                            <em>* 24/7 Emergency support is exclusively available for active trekking clients.</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form -->
+            <div class="contact-form-wrapper reveal" style="transition-delay: 0.2s;">
+                <h2 class="form-title">Send a Message</h2>
+                <p class="form-subtitle">Have questions about a specific route or require a custom itinerary? Our expedition experts will respond within 24 hours.</p>
+
+                <form id="contactForm" onsubmit="event.preventDefault(); submitContact();">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Subject / Trek of Interest" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="How can we help you plan your ultimate adventure?" required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">
+                        Send Message <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
+                    </button>
+                    
+                    <div class="success-msg" id="formSuccess">
+                        <i class="fas fa-check-circle" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <strong style="display: block; margin-bottom: 0.2rem;">Message Sent Successfully!</strong>
+                            <span style="font-size: 0.9rem;">Our team will get back to you shortly.</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Embed Map Placeholder -->
+    <section class="map-section">
+        <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt map-icon"></i>
+            <h3 style="font-family: var(--font-serif); font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem;">Himalaya Trail Basecamp</h3>
+            <p>Milan Chowk, Butwal, Nepal</p>
+            <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.6;">(Interactive Google Maps Embed Placed Here)</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="display: block; margin-bottom: 1.5rem;">Himalaya<span>Trail</span></a>
+                    <p>Elevating the standard of high-altitude adventure since 2009. We specialize in curating premium, safe, and breathtaking trekking experiences across the Nepalese Himalayas.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="treks.html">All Packages</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links" style="color: var(--text-muted);">
+                        <li style="margin-bottom: 0.8rem;"><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> Milan Chowk, Butwal</li>
+                        <li style="margin-bottom: 0.8rem;"><i class="fas fa-phone" style="color: var(--gold); margin-right: 10px;"></i> +977 980 0000000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Himalaya Trail Adventures.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9779800000000" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function submitContact() {
+            const btn = document.getElementById('submitBtn');
+            const form = document.getElementById('contactForm');
+            const success = document.getElementById('formSuccess');
+
+            // Simulate loading
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.style.opacity = '0.7';
+            btn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                form.reset();
+                btn.style.display = 'none';
+                success.style.display = 'flex';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
